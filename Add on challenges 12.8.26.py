@@ -1,0 +1,64 @@
+
+def broken_clocks_puzzle():
+    print("\nBROKEN CLOCKS PUZZLE")
+    print("Clockmaker: I've been trying to understand these clocks for years.")
+    print("Maybe you can figure out what I missed.")
+    print("Look at the times and tell me what comes next.")
+    print("But be careful if you input the incorrect time a time disturbance happens")
+
+    clock1 = "5:32"
+    clock2 = "8:47"
+    clock3 = "12:02"
+
+    failures = 0
+
+    print("\nClock 1:", clock1)
+    print("Clock 2:", clock2)
+    print("Clock 3:", clock3)
+
+    # Asks the player to put an answer
+    while True:
+        answer = input("\nWhat time comes next? ").strip().lower()
+
+       
+
+        if answer == "":
+            print("The Clockmaker cannot see anything. Try again.")
+            continue
+
+        # Make sure the player enters numbers instead of letters
+        if not answer.replace(":", "").isdigit():
+            print(f"{answer} isn't a valid time. Try using numbers.")
+            continue
+
+        # Check if the answer is correct
+        if answer == "2:17" or answer == "217":
+            print("\nThe last clock starts moving...")
+            print("Then all three clocks stop at once.")
+            print("Clockmaker: I can't believe you actually solved it!")
+            #Gives Broken clock hand when challenge beaten
+            inventory.append("Broken Clock Hand")
+            print("You received the Broken Clock Hand!")
+
+            audit_log("Broken Clocks Puzzle", "Success")
+            return True
+            #Created a failure counter, once the player reaches 3 tries it resets.
+        else:
+            failures += 1
+
+            print(f"{answer} isn't correct. The ground rumbles.")
+            
+
+            audit_log("Broken Clocks Puzzle", "Failure")
+
+            if failures == 3:
+                print("\nThe clocks start spinning backwards!")
+                print("Clockmaker: No! A Time Disturance!")
+                print("The challenge starts over.")
+
+                failures = 0
+
+            continue
+
+# Calls the code which makes it run
+broken_clocks_puzzle()
